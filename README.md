@@ -27,15 +27,15 @@
 
 2. **Class Diagram** (`diagrams/class_diagram.puml`) — структура классов, атрибуты, методы и отношения.
 
-   ![Class Diagram](diagrams/Class Diagram.JPG)
+   ![Class Diagram](diagrams/ClassDiagram.JPG)
 
 3. **Sequence Diagram** (`diagrams/sequence.puml`) — сценарий прецедента «Назначить сотрудника на проект» (`UC_AssignProject`).
 
-   ![Sequence Diagram](diagrams/Sequence Diagram.JPG)
+   ![Sequence Diagram](diagrams/SequenceDiagram.JPG)
 
 4. **Activity Diagram** (`diagrams/activity.puml`) — сценарий прецедента «Вести учебный курс» (`UC_TeachCourse`).
 
-   ![Activity Diagram](diagrams/Activity Diagram.JPG)
+   ![Activity Diagram](diagrams/ActivityDiagram.JPG)
 ## Согласованность модели и кода
 
 - Все классы и отношения в `src/models.py` соответствуют диаграмме классов.
