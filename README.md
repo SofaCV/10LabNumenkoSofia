@@ -22,10 +22,20 @@
 ## Диаграммы
 
 1. **Use Case Diagram** (`diagrams/use_case.puml`) — функциональные требования единой системы «Университетская информационная система» (фокус на научно-педагогическом составе).
-2. **Class Diagram** (`diagrams/class_diagram.puml`) — структура классов (`University`, `Faculty`, `Institute`, `Employee`, `AdministrativeEmployee`, `ResearchAssociate`, `Lecturer`, `Project`, `Participation`, `Course`), атрибуты, методы и отношения.
+
+   ![Use Case Diagram](diagrams/UseCaseDiagram.JPG)
+
+2. **Class Diagram** (`diagrams/class_diagram.puml`) — структура классов, атрибуты, методы и отношения.
+
+   ![Class Diagram](diagrams/Class Diagram.JPG)
+
 3. **Sequence Diagram** (`diagrams/sequence.puml`) — сценарий прецедента «Назначить сотрудника на проект» (`UC_AssignProject`).
+
+   ![Sequence Diagram](diagrams/Sequence Diagram.JPG)
+
 4. **Activity Diagram** (`diagrams/activity.puml`) — сценарий прецедента «Вести учебный курс» (`UC_TeachCourse`).
 
+   ![Activity Diagram](diagrams/Activity Diagram.JPG)
 ## Согласованность модели и кода
 
 - Все классы и отношения в `src/models.py` соответствуют диаграмме классов.
