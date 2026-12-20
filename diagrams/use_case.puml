@@ -1,0 +1,38 @@
+@startuml UseCase_UIS
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Сотрудник\n(Employee)" as Emp <<abstract>>
+actor "Административный\nсотрудник" as Admin
+actor "Научный сотрудник\n(ResearchAssociate)" as Research
+actor "Преподаватель\n(Lecturer)" as Lecturer
+actor "Декан\n(Dean)" as Dean
+
+Admin --|> Emp
+Research --|> Emp
+Lecturer --|> Research
+Dean --|> Emp
+
+rectangle "Университетская информационная система" {
+  usecase "Просмотреть информацию\nо факультете и кафедрах" as UC_ViewOrg
+  usecase "Управлять структурой\nфакультетов и кафедр" as UC_ManageOrg
+  usecase "Управлять проектами\nи участием в них" as UC_ManageProjects
+  usecase "Назначить сотрудника\nна проект" as UC_AssignProject
+  usecase "Просмотреть свои проекты\nи часы участия" as UC_ViewMyProjects
+  usecase "Управлять учебными\nкурсами" as UC_ManageCourses
+  usecase "Вести учебный курс" as UC_TeachCourse
+  usecase "Назначить декана\nфакультета" as UC_AssignDean
+}
+
+Emp --> UC_ViewOrg
+Admin --> UC_ManageOrg
+Admin --> UC_AssignDean
+Research --> UC_ViewMyProjects
+Research --> UC_AssignProject
+Lecturer --> UC_TeachCourse
+Dean --> UC_ManageProjects
+Dean --> UC_ManageCourses
+
+UC_ManageProjects ..> UC_AssignProject : <<include>>
+UC_ManageCourses ..> UC_TeachCourse : <<extend>>
+@enduml

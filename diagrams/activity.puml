@@ -1,0 +1,17 @@
+@startuml Activity_AssignCourse
+start
+:Декан открывает список курсов факультета;
+:Выбор учебного курса (Course);
+:Выбор научного сотрудника (Lecturer);
+
+if (Сотрудник является преподавателем?) then (да)
+  :Вызов course.assignLecturer(lecturer);
+  :Вызов lecturer.teachCourse(course);
+  :Сохранение связи Lecturer - Course;
+  :Вывод обновлённой информации о курсе;
+else (нет)
+  :Сообщить, что сотрудник не может вести курс;
+endif
+
+stop
+@enduml

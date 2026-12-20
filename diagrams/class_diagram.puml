@@ -1,0 +1,88 @@
+@startuml Class_UIS
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class University {
+  + name: String
+  + getFaculties(): Faculty[*]
+  + addFaculty(faculty: Faculty): void
+}
+
+class Faculty {
+  + name: String
+  + dean: Employee
+  + getInstitutes(): Institute[*]
+  + addInstitute(institute: Institute): void
+  + setDean(employee: Employee): void
+}
+
+class Institute {
+  + name: String
+  + address: String
+  + addResearchAssociate(ra: ResearchAssociate): void
+  + getResearchAssociates(): ResearchAssociate[*]
+}
+
+abstract class Employee {
+  + ssNo: int
+  + name: String
+  + email: String
+  + {static} counter: int
+  + getInfo(): String
+}
+
+class AdministrativeEmployee {
+  + manageFaculty(faculty: Faculty): void
+}
+
+class ResearchAssociate {
+  + fieldOfStudy: String
+  + joinProject(project: Project, hours: int): Participation
+  + getParticipations(): Participation[*]
+}
+
+class Lecturer {
+  + teachCourse(course: Course): void
+  + getCourses(): Course[*]
+}
+
+class Project {
+  + name: String
+  + start: Date
+  + end: Date
+  + addParticipant(ra: ResearchAssociate, hours: int): Participation
+  + getDurationDays(): int
+}
+
+class Participation {
+  + hours: int
+  + updateHours(hours: int): void
+}
+
+class Course {
+  + name: String
+  + id: int
+  + hours: float
+  + assignLecturer(lecturer: Lecturer): void
+  + getInfo(): String
+}
+
+University "1" *-- "1..*" Faculty
+Faculty "1" *-- "1..*" Institute
+
+Employee "1" -- "0..1" Faculty : leads
+note right on link
+  +dean
+end note
+
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+
+Institute "1..*" o-- "1..*" ResearchAssociate
+
+ResearchAssociate "1..*" -- "0..*" Participation
+Participation "0..*" -- "0..1" Project
+
+Lecturer "1..*" -- "1..*" Course : teaches
+@enduml

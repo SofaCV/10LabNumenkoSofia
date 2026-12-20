@@ -1,0 +1,36 @@
+@startuml Sequence_AssignProject
+actor "Декан" as Dean
+participant "faculty: Faculty" as F
+participant "institute: Institute" as I
+participant "ra: ResearchAssociate" as RA
+participant "project: Project" as P
+participant "participation: Participation" as Part
+
+Dean -> F : getInstitutes()
+activate F
+F --> Dean : List<Institute>
+deactivate F
+
+Dean -> I : getResearchAssociates()
+activate I
+I --> Dean : List<ResearchAssociate>
+deactivate I
+
+Dean -> RA : joinProject(project, hours)
+activate RA
+
+RA -> P : addParticipant(this, hours)
+activate P
+
+create Part
+P -> Part : new Participation(hours)
+activate Part
+Part --> P : participation
+deactivate Part
+
+P --> RA : participation
+deactivate P
+
+RA --> Dean : participation
+deactivate RA
+@enduml
