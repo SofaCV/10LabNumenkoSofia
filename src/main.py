@@ -14,8 +14,7 @@ from models import (
 
 
 def main() -> None:
-    print("=== Университетская информационная система (Лаб. работа №10) ===
-")
+    print("=== Университетская информационная система (Лаб. работа №10) ===")
 
     # 1. Создание структуры университета
     university = University("ВГУ (Воронежский государственный университет)")
@@ -36,8 +35,8 @@ def main() -> None:
     # 2. Создание сотрудников
     dean = AdministrativeEmployee(
         ss_no=1001,
-        name="Иванов Иван Иванович",
-        email="ivanov@vsu.ru",
+        name="Александр Абрамович Крыловецкий",
+        email="edu@sc.vsu.ru",
     )
     faculty.setDean(dean)
 
@@ -79,8 +78,7 @@ def main() -> None:
     print(f"Факультет: {faculty.name}")
     print(f"Декан: {faculty.dean.getInfo() if faculty.dean else 'не назначен'}")
     print(dean.manageFaculty(faculty))
-    print(f"Всего сотрудников в системе (Employee.counter): {Employee.counter}
-")
+    print(f"Всего сотрудников в системе (Employee.counter): {Employee.counter}")
 
     print("Кафедры факультета:")
     for inst in faculty.getInstitutes():
@@ -88,13 +86,11 @@ def main() -> None:
         for member in inst.getResearchAssociates():
             print(f"      * {member.getInfo()}")
 
-    print(f"
-Проект: '{project.name}' (длительность: {project.getDurationDays()} дн.)")
+    print(f"Проект: '{project.name}' (длительность: {project.getDurationDays()} дн.)")
     print(f"  Участие: {part_ra}")
     print(f"  Участие: {part_lecturer}")
 
-    print(f"
-{course.getInfo()}")
+    print(f"{course.getInfo()}")
     print(
         f"Курсы преподавателя {lecturer.name}: "
         + ", ".join(c.name for c in lecturer.getCourses())
